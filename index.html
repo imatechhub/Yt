@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHANTOM | Naked DNS Engine</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background: #000; color: #fff; font-family: 'Inter', sans-serif; }
+        .cyber-border { border: 1px solid #1e293b; background: rgba(15, 23, 42, 0.6); }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+
+    <div id="main-container" class="w-full max-w-lg p-12 cyber-border rounded-[3rem] backdrop-blur-xl">
+        <div id="generator">
+            <h1 class="text-3xl font-black mb-1 text-center italic tracking-tighter text-sky-500">PHANTOM DNS</h1>
+            <p class="text-[9px] text-zinc-500 text-center uppercase tracking-[0.5em] mb-10 font-bold">Protocol Virtualizer</p>
+
+            <div class="space-y-5">
+                <input type="url" id="target" placeholder="DESTINATION (The Real Site)" class="w-full bg-black border border-zinc-800 p-5 rounded-2xl outline-none focus:border-sky-500">
+                <input type="text" id="custom" placeholder="CUSTOM DOMAIN (e.g. jalingo.com)" class="w-full bg-black border border-zinc-800 p-5 rounded-2xl outline-none text-sky-400 font-bold">
+                
+                <div class="flex gap-4">
+                    <input type="number" id="h" placeholder="HRS" class="w-1/2 bg-zinc-900 p-4 rounded-xl text-center outline-none">
+                    <input type="number" id="m" placeholder="MIN" class="w-1/2 bg-zinc-900 p-4 rounded-xl text-center outline-none">
+                </div>
+
+                <button onclick="deploy()" id="btn" class="w-full bg-white text-black font-black py-5 rounded-2xl hover:bg-sky-500 hover:text-white transition-all text-xs tracking-widest uppercase">
+                    Launch Naked Protocol
+                </button>
+            </div>
+        </div>
+
+        <div id="result" class="hidden text-center">
+            <p class="text-[10px] text-zinc-600 uppercase mb-8 font-bold">Domain Identity Locked</p>
+            <h2 id="finalId" class="text-5xl font-black text-white mb-16 uppercase tracking-tighter italic"></h2>
+            
+            <button onclick="copyNaked()" id="copyBtn" class="w-full bg-sky-600 py-5 rounded-2xl font-black text-xs uppercase hover:bg-sky-400 transition-all">
+                Copy for Shared Use
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const API = "https://script.google.com/macros/s/AKfycbx2juqBjafpk1PtayfO6Q1hVnkzdK7Sr4GxLCzPAdRhN4dOU2sCeq5i1jB9pKbM5RLsQA/exec"; 
+        const GITHUB_URL = window.location.origin + window.location.pathname;
+
+        // INCOMING LINK HANDLER
+        const params = new URLSearchParams(window.location.search);
+        if (params.has('host')) {
+            document.getElementById('main-container').innerHTML = "<p class='text-center animate-pulse text-zinc-600 uppercase text-[10px] tracking-widest'>Resolving Virtual Protocol...</p>";
+            fetch(`${API}?host=${params.get('host')}`)
+                .then(r => r.text())
+                .then(html => { document.open(); document.write(html); document.close(); });
+        }
+
+        function deploy() {
+            const url = document.getElementById('target').value;
+            const custom = document.getElementById('custom').value;
+            if(!url || !custom) return;
+
+            document.getElementById('btn').innerText = "VIRTUALIZING...";
+            const cb = 'ph_' + Date.now();
+            window[cb] = (d) => {
+                document.getElementById('generator').classList.add('hidden');
+                document.getElementById('result').classList.remove('hidden');
+                document.getElementById('finalId').innerText = custom;
+                // This is the functional link, but the metadata masks it
+                window.ghostLink = `${GITHUB_URL}?host=${custom}`;
+            };
+
+            const s = document.createElement('script');
+            s.src = `${API}?url=${encodeURIComponent(url)}&custom=${encodeURIComponent(custom)}&h=${document.getElementById('h').value}&m=${document.getElementById('m').value}&callback=${cb}`;
+            document.body.appendChild(s);
+        }
+
+        function copyNaked() {
+            navigator.clipboard.writeText(window.ghostLink);
+            document.getElementById('copyBtn').innerText = "PROTOCOL COPIED";
+        }
+    </script>
+</body>
+</html>
